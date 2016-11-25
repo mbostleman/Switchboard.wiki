@@ -1,4 +1,4 @@
-# Why
+## Why
 Because asynchronous, cross-process messaging is an effective way to scale an application out, not up. It also drives a clear separation of concerns, leading to better design.
 
 What
