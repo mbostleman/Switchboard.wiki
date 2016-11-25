@@ -7,7 +7,7 @@ A lightweight message broker that receives messages from a queue and passes them
 Each message handler is loaded in its own app domain allowing isolation of types between handlers. The host is type agnostic so the only components that need to know a type are the sender and the handler. This also means that the sender does not need to take a dependency on Switchboard - it can interact directly with the queue.
 
 ## How
-1. Install the broker Windows service
+### 1. Install the broker Windows service
 The broker can be hosted by any process, but it is typically deployed as a Windows service.
 
 2. Configure the broker
