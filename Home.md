@@ -1,12 +1,12 @@
 ## Why
 Because asynchronous, cross-process messaging is an effective way to scale an application out, not up. It also drives a clear separation of concerns, leading to better design.
 
-What
+## What
 A lightweight message broker that receives messages from a queue and passes them to handlers based on message type. Message handlers are implemented as plug-ins that the broker discovers and loads at runtime using MEF.
 
 Each message handler is loaded in its own app domain allowing isolation of types between handlers. The host is type agnostic so the only components that need to know a type are the sender and the handler. This also means that the sender does not need to take a dependency on Switchboard - it can interact directly with the queue.
 
-How
+## How
 1. Install the broker Windows service
 The broker can be hosted by any process, but it is typically deployed as a Windows service.
 
