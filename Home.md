@@ -10,14 +10,14 @@ Each message handler is loaded in its own app domain allowing isolation of types
 ### 1. Install the broker Windows service
 The broker can be hosted by any process, but it is typically deployed as a Windows service.
 
-2. Configure the broker
+### 2. Configure the broker
 The broker needs to know the path(s) to your queue(s) and the root folder for your handlers.
 
-3. Write a handler
+### 3. Write a handler
 Inherit HandlerBase from Switchboard.Common. Set the HandledTypes array to indicate the message type(s) you are interested in and then override ProcessMessageData to get the message instances handed to you when they come down the queue.
 
-4. Drop your handler in a folder
+### 4. Drop your handler in a folder
 Create a folder under the root that you configured for the broker. Include your handler and any other dependent assemblies. Each handler you create can have its own folder and each folder will become its own app domain - so there won't be any conflicts if there are duplicate assemblies across folders.
 
-5. Start the broker service
+### 5. Start the broker service
 The broker will load up your handler(s), attach to the queues and start listening. If a message comes along, the broker will query your handler and, if the handler is interested in that message type, the host will call the handler's ProcessMessageData method, passing the message.
